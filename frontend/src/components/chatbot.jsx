@@ -406,11 +406,11 @@ export default function Chatbot() {
         className="group flex items-end gap-3 rounded-full py-2 transition-all duration-200 focus:outline-none"
       >
         <Image
-          src="/robot-mascot.png"
-          alt="Robot mascot"
-          width={80}
-          height={80}
-          className="relative z-10 h-30 w-30 sm:h-30 sm:w-30 md:h-40 md:w-40 object-contain drop-shadow-[0_0_12px_rgba(11,141,166,0.65)]  transition-all duration-200 hover:scale-110 hover:opacity-100"
+          src="/robot-mascot-head.png"
+          alt="Robot mascot head"
+          width={96}
+          height={96}
+          className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_0_12px_rgba(11,141,166,0.65)] transition-transform duration-200 hover:scale-110"
           priority
         />
       </button>

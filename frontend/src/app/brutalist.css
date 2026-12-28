@@ -107,6 +107,10 @@
   text-shadow: 0 3px 0 rgba(20, 20, 20, 0.16);
 }
 
+.hero-title-shadow {
+  text-shadow: 4px 4px 0 #141414;
+}
+
 .sticker {
   filter: drop-shadow(0 6px 0 rgba(20, 20, 20, 0.12));
 }

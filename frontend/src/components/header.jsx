@@ -1,15 +1,14 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 export const WHATSAPP_URL = 'https://wa.me/?text=Hi%20Ad%20Meliora%2C%20I%20have%20a%20problem%20to%20solve';
 
 const NAV_LINKS = [
   { label: 'What We Do', href: '/#what-we-do', id: 'what-we-do' },
   { label: 'Work', href: '/#work', id: 'work' },
-  { label: 'DMs', href: '/#dms', id: 'dms' },
   { label: 'Process', href: '/#process', id: 'process' },
+  { label: 'About Us', href: '/#dms', id: 'dms' },
 ];
 
 export default function Header() {
@@ -33,20 +32,13 @@ export default function Header() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 font-brut pointer-events-none">
       <div className="max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 pt-5 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
-        {/* Left logo mark */}
+        {/* Left brand name */}
         <Link
           href="/"
           aria-label="Ad Meliora Home"
-          className="pointer-events-auto w-12 h-12 rounded-full bg-[#111518] border-[2.5px] border-ink shadow-[3px_3px_0_#19C4EB] flex-shrink-0 justify-self-start flex items-center justify-center overflow-hidden p-1 transition-transform hover:scale-105"
+          className="pointer-events-auto font-display text-xl md:text-2xl text-ink no-underline tracking-tight justify-self-start whitespace-nowrap transition-opacity hover:opacity-80"
         >
-        <Image
-            src="/logoo.png"
-            alt="Ad Meliora Logo"
-            width={36}
-            height={36}
-            className="w-full h-full object-contain scale-125"
-            priority
-          />
+          Ad Meliora
         </Link>
 
         {/* Center pill nav (true horizontal center) */}
