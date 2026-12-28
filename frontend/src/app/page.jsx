@@ -50,24 +50,18 @@ const STEPS = [
     n: 1,
     title: 'BRIEF',
     bubble: 'Got it!',
-    pose: 'sit',
-    doodle: 'sparkles',
     desc: 'Tell us what you need. One quick WhatsApp voice note or message is enough to get moving. No 20-page scoping docs.',
   },
   {
     n: 2,
     title: 'BUILD',
     bubble: 'Building...',
-    pose: 'stand',
-    doodle: 'swirls',
     desc: 'Design, code, and AI wired together — with transparent staging links and live Loom updates along the way.',
   },
   {
     n: 3,
     title: 'LAUNCH',
     bubble: 'We did it!',
-    pose: 'jump',
-    doodle: 'party',
     desc: 'You go live with zero headaches. We stick around for post-launch speed tuning, conversions, and maintenance.',
   },
 ];
@@ -331,7 +325,7 @@ const ProjectCard = ({ tag, title, children, tall = false, className = '' }) => 
 );
 
 /* ─── Helpers ─────────────────────────────────────────── */
-const Mascot = ({ pose, className = '', priority = false }) => (
+const Mascot = ({ pose, className = '', imgClassName = '', priority = false }) => (
   <div className={`relative ${className}`}>
     <Image
       src={MASCOT[pose]}
@@ -339,7 +333,7 @@ const Mascot = ({ pose, className = '', priority = false }) => (
       fill
       sizes="(max-width: 768px) 80vw, 40vw"
       priority={priority}
-      className="object-contain sticker"
+      className={`object-contain sticker ${imgClassName}`}
     />
   </div>
 );
@@ -365,11 +359,11 @@ export default function Page() {
       <div className="relative z-10 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10">
         {/* ── Hero ── */}
         <section className="pt-28 md:pt-32 pb-14 md:pb-16 grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
-          <div>
-            <h1 className="font-display text-white hero-text-shadow text-5xl sm:text-6xl lg:text-[68px] xl:text-[78px] leading-[1.06] tracking-tight">
+          <div className="relative z-10 lg:w-[112%]">
+            <h1 className="font-display text-white hero-title-shadow text-5xl sm:text-6xl md:text-[58px] lg:text-[72px] xl:text-[88px] 2xl:text-[100px] leading-[1.05] tracking-tight">
               Uncover Hidden
-              <span className="block my-1.5">
-                <span className="inline-block bg-[#1B2226] text-brut-cyan-bright italic px-4 py-1 rounded-xl shadow-[4px_4px_0_rgba(20,20,20,0.35)]">
+              <span className="block my-2">
+                <span className="inline-block bg-[#1B2226] text-brut-cyan-bright [text-shadow:none] italic px-5 py-1 rounded-xl shadow-[4px_4px_0_rgba(20,20,20,0.35)]">
                   Inefficiencies
                 </span>
               </span>
@@ -378,20 +372,20 @@ export default function Page() {
               Productivity
             </h1>
 
-            <p className="mt-6 max-w-md font-body text-sm md:text-[15px] font-semibold leading-relaxed text-ink">
+            <p className="mt-6 max-w-xl lg:max-w-2xl font-body text-sm md:text-base lg:text-[17px] xl:text-[19px] font-semibold leading-relaxed text-ink">
               Get clarity on your AI potential. We bridge the gap between complex data and actionable automation with zero disruption to your stack.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3.5">
+            <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href="#contact"
-                className="brut-btn-rect bg-brut-cyan-bright text-white hero-text-shadow text-xs md:text-sm px-5 py-2.5 no-underline"
+                className="brut-btn-rect bg-brut-cyan-bright text-ink text-xs md:text-sm lg:text-[15px] px-6 py-3 no-underline"
               >
                 start a project
               </a>
               <Link
                 href="/book-consultation"
-                className="brut-btn-rect bg-white text-ink text-xs md:text-sm px-5 py-2.5 no-underline"
+                className="brut-btn-rect bg-white text-ink text-xs md:text-sm lg:text-[15px] px-6 py-3 no-underline"
               >
                 book a call
               </Link>
@@ -410,7 +404,7 @@ export default function Page() {
       </div>
 
       {/* ── Marquee Ticker Strip ── */}
-      <div className="relative z-10 bg-[#111518] border-y-[2.5px] border-ink overflow-hidden py-3">
+      <div className="relative z-10 -mx-6 my-4 -rotate-[1.5deg] bg-[#111518] border-y-[2.5px] border-ink overflow-hidden py-3 shadow-[0_4px_0_rgba(20,20,20,0.2)]">
         <div className="brut-marquee flex w-max gap-10 whitespace-nowrap">
           {[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map((m, i) => (
             <span
@@ -433,20 +427,19 @@ export default function Page() {
             <h2 className="font-display text-4xl md:text-5xl text-ink leading-none">
               What we do
             </h2>
-            <div className="mt-3">
-              <span className="inline-block bg-brut-cyan-bright text-white hero-text-shadow border-2 border-ink rounded-full px-4 py-1 text-[11px] font-extrabold uppercase tracking-wide shadow-[2px_2px_0_#141414]">
-                Pick Your Superpower
-              </span>
-            </div>
           </FadeUp>
 
-          <div className="mt-8 grid md:grid-cols-2 gap-10 items-center">
-            {/* Left laptop mascot with floating sparkles */}
-            <div className="relative flex items-center justify-center">
-              <Sparkle className="w-5 h-5 absolute top-8 left-4" fill="#FFE46B" />
-              <Sparkle className="w-4 h-4 absolute top-14 left-12" fill="#FFFFFF" />
-              <Sparkle className="w-7 h-7 absolute bottom-16 right-4" fill="#FFE055" />
-              <Mascot pose="laptop" className="w-full h-[320px] md:h-[520px]" />
+          <div className="mt-10 grid md:grid-cols-2 gap-10 items-center">
+            {/* Left laptop mascot anchored flush to the left viewport edge */}
+            <div className="relative flex items-end justify-start -ml-5 md:ml-[calc(-2rem-max(0px,(100vw-1680px)/2))] lg:ml-[calc(-2.5rem-max(0px,(100vw-1680px)/2))]">
+              <Sparkle className="w-5 h-5 absolute top-10 left-8 z-10" fill="#FFE46B" />
+              <Sparkle className="w-4 h-4 absolute top-16 left-16 z-10" fill="#FFFFFF" />
+              <Sparkle className="w-7 h-7 absolute bottom-20 right-6 z-10" fill="#FFE055" />
+              <Mascot
+                pose="laptop"
+                className="w-full h-[380px] sm:h-[440px] md:h-[500px] lg:h-[560px]"
+                imgClassName="object-left-bottom origin-bottom-left scale-[1.08] md:scale-[1.14] lg:scale-[1.22]"
+              />
             </div>
 
             {/* Right icon cards */}
@@ -511,7 +504,7 @@ export default function Page() {
           </div>
         </section>
 
-        {/* ── How We Do (RIGHT OPTION: speech bubbles, curly arrows, party hat) ── */}
+        {/* ── How We Do ── */}
         <section id="process" className="py-16 scroll-mt-8">
           <FadeUp>
             <h2 className="font-display text-4xl md:text-5xl text-ink leading-none">
@@ -521,68 +514,26 @@ export default function Page() {
 
           <div className="mt-14 relative grid md:grid-cols-3 gap-10 md:gap-9 items-stretch">
             {/* Curly hand-drawn arrows connecting steps on desktop */}
-            <CurlyArrow className="w-12 h-10 absolute top-[26%] left-[31.2%] z-20" />
-            <CurlyArrow className="w-12 h-10 absolute top-[62%] left-[65%] z-20" />
+            <CurlyArrow className="w-12 h-10 absolute top-[38%] left-[31.2%] z-20" />
+            <CurlyArrow className="w-12 h-10 absolute top-[52%] left-[65%] z-20" />
 
             {STEPS.map((s, i) => (
               <FadeUp key={s.n} delay={i * 0.1} className="relative h-full">
                 <ThoughtBubble text={s.bubble} />
 
-                <div className="brut-card p-5 pt-6 h-full flex flex-col relative overflow-visible">
+                <div className="brut-card p-6 md:p-8 pt-7 h-full flex flex-col relative overflow-visible">
                   <div className="flex items-center gap-3 pr-14">
-                    <span className="w-8 h-8 rounded-full bg-brut-cyan-bright border-2 border-ink flex items-center justify-center font-brut font-extrabold text-sm text-ink flex-shrink-0">
+                    <span className="w-9 h-9 rounded-full bg-brut-cyan-bright border-2 border-ink flex items-center justify-center font-brut font-extrabold text-sm text-ink flex-shrink-0">
                       {s.n}
                     </span>
-                    <h3 className="font-brut font-extrabold uppercase text-base text-ink">
+                    <h3 className="font-brut font-extrabold uppercase text-lg text-ink">
                       {s.title}
                     </h3>
                   </div>
 
-                  <p className="mt-3 font-body text-xs md:text-[13px] leading-relaxed text-ink/85">
+                  <p className="mt-6 font-brut font-medium text-base md:text-lg lg:text-[20px] leading-relaxed text-ink/85">
                     {s.desc}
                   </p>
-
-                  {/* Mascot + step-specific playful doodles */}
-                  <div className="relative w-full h-48 md:h-52 mt-auto pt-4 flex items-end justify-center">
-                    {s.doodle === 'sparkles' && (
-                      <>
-                        <Sparkle className="w-5 h-5 absolute bottom-24 right-5" fill="#FFFFFF" />
-                        <Sparkle className="w-3.5 h-3.5 absolute bottom-12 left-6" fill="#FFE055" />
-                        <Sparkle className="w-4 h-4 absolute top-6 left-10" fill="#1CE3FF" />
-                      </>
-                    )}
-                    {s.doodle === 'swirls' && (
-                      <>
-                        <svg viewBox="0 0 30 30" className="w-6 h-6 absolute top-10 left-5" fill="none" aria-hidden="true">
-                          <path d="M8 24c0-6 12-4 12-10S8 12 8 6" stroke="#141414" strokeWidth="2.2" strokeLinecap="round" />
-                        </svg>
-                        <svg viewBox="0 0 30 30" className="w-6 h-6 absolute top-12 right-5" fill="none" aria-hidden="true">
-                          <path d="M22 24c0-6-12-4-12-10s12-2 12-8" stroke="#141414" strokeWidth="2.2" strokeLinecap="round" />
-                        </svg>
-                        <Sparkle className="w-4 h-4 absolute bottom-16 right-8" fill="#1CE3FF" />
-                        <Sparkle className="w-3.5 h-3.5 absolute bottom-20 left-8" fill="#FFE055" />
-                      </>
-                    )}
-                    {s.doodle === 'party' && (
-                      <>
-                        {/* Cute party hat sitting above the mascot */}
-                        <svg
-                          viewBox="0 0 40 44"
-                          className="w-9 h-10 absolute top-1 left-1/2  z-10 rotate-[8deg]"
-                          aria-hidden="true"
-                        >
-                          <polygon points="20,6 6,40 34,40" fill="#19C4EB" stroke="#141414" strokeWidth="2.5" strokeLinejoin="round" />
-                          <path d="M12 28L28 24M9 36L31 32" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
-                          <circle cx="20" cy="6" r="4" fill="#FFE055" stroke="#141414" strokeWidth="2" />
-                        </svg>
-                        <Sparkle className="w-4 h-4 absolute top-8 right-6" fill="#FFE055" />
-                        <Sparkle className="w-4 h-4 absolute bottom-16 left-5" fill="#1CE3FF" />
-                        <span className="w-2 h-2 rounded-full bg-brut-cyan border border-ink absolute top-16 left-7" />
-                        <span className="w-2 h-2 rounded-full bg-sun border border-ink absolute bottom-24 right-7" />
-                      </>
-                    )}
-                    <Mascot pose={s.pose} className="w-full h-44 md:h-48" />
-                  </div>
                 </div>
               </FadeUp>
             ))}
