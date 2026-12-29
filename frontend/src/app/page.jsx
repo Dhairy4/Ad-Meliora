@@ -10,7 +10,6 @@ import {
   CONTACT_CHANNELS,
   INSTAGRAM_URL,
   LINKEDIN_URL,
-  WHATSAPP_URL,
 } from '../lib/contact';
 import { FadeUp } from '../functions/fadeup';
 
@@ -56,7 +55,7 @@ const STEPS = [
     n: 1,
     title: 'BRIEF',
     bubble: 'Got it!',
-    desc: 'Tell us what you need. One quick WhatsApp voice note or message is enough to get moving. No 20-page scoping docs.',
+    desc: 'Tell us what you need. One quick message or call is enough to get moving. No 20-page scoping docs.',
   },
   {
     n: 2,
@@ -74,32 +73,32 @@ const STEPS = [
 
 const TEAM = [
   {
-    initials: 'AN',
-    name: 'ANGEL',
+    initials: 'AG',
+    name: 'ANGEL GOR',
     role: 'Creative Director & Conversion Design',
     tilt: 'md:-rotate-[2.5deg] hover:rotate-0',
-    instagram: INSTAGRAM_URL,
-    linkedin: LINKEDIN_URL,
+    instagram: 'https://www.instagram.com/its.angelgor?lqvp=NTlqYTY4N2J2eWti',
+    linkedin: 'https://www.linkedin.com/in/angel-gor/',
   },
   {
-    initials: 'DH',
-    name: 'DHAIRYA',
+    initials: 'DM',
+    name: 'DHAIRYA MEHTA',
     role: 'AI Systems & Automation Lead',
     tilt: 'md:-rotate-[2.5deg] hover:rotate-0',
-    instagram: INSTAGRAM_URL,
-    linkedin: LINKEDIN_URL,
+    instagram: 'https://www.instagram.com/dhairya.tech?avpt=ZG53NTZqdHhhYmt5',
+    linkedin: 'https://www.linkedin.com/in/dhairya--mehta/',
   },
   {
-    initials: 'RU',
-    name: 'RUDRA',
+    initials: 'RS',
+    name: 'RUDRA SUTHAR',
     role: 'Frontend & Product Engineering',
     tilt: 'md:-rotate-[1.5deg] hover:rotate-0',
-    instagram: INSTAGRAM_URL,
-    linkedin: LINKEDIN_URL,
+    instagram: 'https://www.instagram.com/rudra.suthar_official?gwpx=MWM4cWs0YmM0d29oNg==',
+    linkedin: 'https://www.linkedin.com/in/rudra-suthar-a77878316/',
   },
   {
-    initials: 'HA',
-    name: 'HARDIK',
+    initials: 'HM',
+    name: 'HARDIK MANIYAR',
     role: 'Full-Stack & AI Architecture',
     tilt: 'md:-rotate-[0.5deg] hover:rotate-0',
     instagram: 'https://www.instagram.com/hardik_m1n9y1r',

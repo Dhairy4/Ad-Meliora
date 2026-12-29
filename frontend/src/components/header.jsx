@@ -3,8 +3,6 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-export { WHATSAPP_URL } from '../lib/contact';
-
 const NAV_LINKS = [
   { label: 'What We Do', href: '/#what-we-do', id: 'what-we-do' },
   { label: 'Work', href: '/#work', id: 'work' },

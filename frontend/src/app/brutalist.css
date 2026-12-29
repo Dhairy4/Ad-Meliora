@@ -265,12 +265,15 @@
 
 .cta-headline {
   font-family: 'Anton', 'Space Grotesk', sans-serif;
-  color: #00ebff;
+  color: #19c4eb;
   text-transform: uppercase;
   font-size: clamp(46px, 5.8vw, 76px);
-  line-height: 0.94;
-  letter-spacing: 0.005em;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
   margin: 0;
+  -webkit-text-stroke: 2px #141414;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #141414;
 }
 
 .cta-body {
@@ -377,6 +380,10 @@
     padding: 40px 26px 60px;
     transform: rotate(2.5deg);
     box-shadow: 10px 10px 0 #141414;
+  }
+  .cta-headline {
+    -webkit-text-stroke: 1.5px #141414;
+    text-shadow: 3px 3px 0 #141414;
   }
   .cta-starburst {
     top: -54px;

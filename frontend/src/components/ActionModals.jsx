@@ -2,10 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  CONTACT_CHANNELS,
-  CONTACT_EMAIL,
-} from '../lib/contact';
+import { CONTACT_CHANNELS } from '../lib/contact';
 import { validateBookCall, validateStartProject } from '../lib/validation';
 
 function BookCallForm({ onClose }) {
@@ -528,7 +525,7 @@ export default function ActionModals({ activeModal, onClose }) {
                 <p className="mt-1 mb-5 font-body text-xs sm:text-sm font-semibold text-ink/75">
                   Reach out directly on your preferred channel — we reply fast.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {CONTACT_CHANNELS.map((ch) => (
                     <a
                       key={ch.id}
@@ -542,9 +539,6 @@ export default function ActionModals({ activeModal, onClose }) {
                     </a>
                   ))}
                 </div>
-                <p className="mt-4 text-[11px] font-semibold text-ink/60 text-center">
-                  {CONTACT_EMAIL}
-                </p>
               </>
             ) : activeModal === 'book-call' ? (
               <>
