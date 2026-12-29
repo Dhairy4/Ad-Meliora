@@ -1,24 +1,26 @@
 import { NextResponse } from 'next/server';
 import { collection, addDoc } from 'firebase/firestore';
 import { db } from '../../../lib/firebase';
+import { validateBookCall } from '../../../lib/validation';
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { name, email, company, message } = body;
+    const { name, phone, notes } = body || {};
 
-    if (!name || !email) {
+    const { valid, errors } = validateBookCall({ name, phone });
+    if (!valid) {
       return NextResponse.json(
-        { error: 'Name and email are required fields.' },
+        { error: Object.values(errors)[0], errors },
         { status: 400 }
       );
     }
 
     const docRef = await addDoc(collection(db, 'consultations'), {
-      name,
-      email,
-      company: company || '',
-      message: message || '',
+      name: String(name).trim(),
+      phone: String(phone).trim(),
+      notes: typeof notes === 'string' ? notes.trim() : '',
+      type: 'callback',
       timestamp: new Date(),
     });
 

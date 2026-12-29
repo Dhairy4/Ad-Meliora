@@ -1,11 +1,17 @@
 'use client';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Footer from '../components/footer';
 import Chatbot from '../components/chatbot';
-import { WHATSAPP_URL } from '../components/header';
+import ActionModals from '../components/ActionModals';
+import {
+  CONTACT_CHANNELS,
+  INSTAGRAM_URL,
+  LINKEDIN_URL,
+  WHATSAPP_URL,
+} from '../lib/contact';
 import { FadeUp } from '../functions/fadeup';
 
 /* Swap these paths when the individual mascot poses are added to /public/mascots */
@@ -68,28 +74,36 @@ const STEPS = [
 
 const TEAM = [
   {
-    initials: 'SS',
+    initials: 'AN',
     name: 'ANGEL',
-    role: 'Head of Design & Conversion Systems',
+    role: 'Creative Director & Conversion Design',
     tilt: 'md:-rotate-[2.5deg] hover:rotate-0',
+    instagram: INSTAGRAM_URL,
+    linkedin: LINKEDIN_URL,
   },
   {
-    initials: 'SA',
+    initials: 'DH',
     name: 'DHAIRYA',
-    role: 'Head of Code, Next.js & AI Automations',
+    role: 'AI Systems & Automation Lead',
     tilt: 'md:-rotate-[2.5deg] hover:rotate-0',
+    instagram: INSTAGRAM_URL,
+    linkedin: LINKEDIN_URL,
   },
   {
-    initials: 'SS',
+    initials: 'RU',
     name: 'RUDRA',
-    role: 'Head of Design & Conversion Systems',
+    role: 'Frontend & Product Engineering',
     tilt: 'md:-rotate-[1.5deg] hover:rotate-0',
+    instagram: INSTAGRAM_URL,
+    linkedin: LINKEDIN_URL,
   },
   {
-    initials: 'SA',
+    initials: 'HA',
     name: 'HARDIK',
-    role: 'Head of Code, Next.js & AI Automations',
+    role: 'Full-Stack & AI Architecture',
     tilt: 'md:-rotate-[0.5deg] hover:rotate-0',
+    instagram: 'https://www.instagram.com/hardik_m1n9y1r',
+    linkedin: 'https://www.linkedin.com/in/hardik-maniyar-319bb7326/',
   },
 ];
 
@@ -138,13 +152,44 @@ const ServiceIcon = ({ type }) => {
   );
 };
 
+const SocialSvg = ({ type }) => {
+  if (type === 'instagram') {
+    return (
+      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2.1" />
+        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2.1" />
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (type === 'linkedin') {
+    return (
+      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
+        <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+      </svg>
+    );
+  }
+  if (type === 'email') {
+    return (
+      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="2.1" />
+        <path d="M4 7L12 13L20 7" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.76 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.47 16.05C17.24 16.7 16.12 17.29 15.58 17.37C15.1 17.44 14.49 17.47 13.82 17.26C13.41 17.13 12.88 16.95 12.21 16.66C9.39 15.44 7.55 12.6 7.41 12.41C7.27 12.22 6.26 10.88 6.26 9.49C6.26 8.1 6.99 7.42 7.25 7.14C7.51 6.86 7.82 6.79 8.01 6.79C8.2 6.79 8.39 6.79 8.56 6.8C8.74 6.81 8.98 6.73 9.22 7.31C9.46 7.89 10.04 9.31 10.11 9.46C10.18 9.61 10.23 9.78 10.14 9.97C10.05 10.16 10 10.28 9.86 10.45C9.72 10.62 9.56 10.83 9.43 10.96C9.29 11.11 9.14 11.27 9.31 11.56C9.48 11.85 10.07 12.82 10.94 13.6C12.06 14.6 13.01 14.91 13.3 15.05C13.59 15.19 13.76 15.17 13.93 14.98C14.1 14.79 14.65 14.14 14.84 13.85C15.03 13.56 15.22 13.61 15.49 13.71C15.76 13.81 17.19 14.51 17.48 14.66C17.77 14.81 17.96 14.88 18.03 15C18.1 15.12 18.1 15.7 17.47 16.05Z" />
+    </svg>
+  );
+};
+
 const ThoughtBubble = ({ text }) => (
   <div className="pointer-events-none select-none z-20 absolute -top-6 -right-3 md:-right-4">
     <div className="relative bg-white border-[2.5px] border-ink rounded-full px-4 py-2 shadow-[3px_3px_0_#141414]">
       <span className="font-display text-sm md:text-base text-ink whitespace-nowrap leading-none">
         {text}
       </span>
-      {/* Little thought cloud trailing dots */}
       <span className="absolute -bottom-2.5 left-5 w-3 h-3 rounded-full bg-white border-2 border-ink" />
       <span className="absolute -bottom-[18px] left-3 w-2 h-2 rounded-full bg-white border-2 border-ink" />
     </div>
@@ -182,47 +227,170 @@ const CurlyArrow = ({ className = '' }) => (
 );
 
 const LightningBolt = ({ className = '' }) => (
-  <svg viewBox="0 0 64 92" className={className} aria-hidden="true">
+  <svg viewBox="0 0 96 128" className={className} aria-hidden="true">
+    {/* White die-cut sticker outline */}
     <path
-      d="M38 4L8 50H30L22 88L56 38H34L38 4Z"
-      fill="#141414"
-      transform="translate(3,3)"
-    />
-    <path
-      d="M38 4L8 50H30L22 88L56 38H34L38 4Z"
-      fill="#1CE3FF"
-      stroke="#141414"
-      strokeWidth="3.5"
+      d="M52 14L18 66H44L31 114L72 56H48L52 14Z"
+      fill="#FFFFFF"
+      stroke="#FFFFFF"
+      strokeWidth="18"
       strokeLinejoin="round"
     />
+    {/* Subtle bottom-right sticker shadow */}
     <path
-      d="M35 16L18 44H29L25 66"
+      d="M52 14L18 66H44L31 114L72 56H48L52 14Z"
+      fill="#141414"
+      transform="translate(2.5,3)"
+      opacity="0.22"
+    />
+    {/* Main cyan bolt with crisp black outline */}
+    <path
+      d="M52 14L18 66H44L31 114L72 56H48L52 14Z"
+      fill="#19E5DE"
+      stroke="#141414"
+      strokeWidth="4.2"
+      strokeLinejoin="round"
+    />
+    {/* Inner crisp white shine */}
+    <path
+      d="M47 28L29 58H43"
       stroke="#FFFFFF"
-      strokeWidth="2.5"
+      strokeWidth="3"
       strokeLinecap="round"
+      strokeLinejoin="round"
       fill="none"
+    />
+    {/* Tiny white sparkle beside upper-right of bolt */}
+    <path
+      d="M78 22C78.4 26.8 81 29.4 85.8 29.8C81 30.2 78.4 32.8 78 37.6C77.6 32.8 75 30.2 70.2 29.8C75 29.4 77.6 26.8 78 22Z"
+      fill="#FFFFFF"
+      stroke="#141414"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
     />
   </svg>
 );
 
-const StarburstBadge = ({ className = '' }) => (
-  <div className={`relative w-24 h-24 md:w-28 md:h-28 flex items-center justify-center ${className}`}>
-    <svg viewBox="0 0 120 120" className="w-full h-full drop-shadow-[3px_3px_0_#141414]" aria-hidden="true">
-      <polygon
-        points="60,4 71,21 90,12 91,32 111,32 101,50 116,64 98,74 104,94 84,93 78,113 60,101 42,113 36,93 16,94 22,74 4,64 19,50 9,32 29,32 30,12 49,21"
-        fill="#FFE055"
-        stroke="#141414"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-    </svg>
-    <span className="absolute font-brut font-extrabold text-[11px] md:text-xs uppercase leading-tight text-center text-ink rotate-[4deg]">
-      LET&apos;S
-      <br />
-      TALK
-    </span>
-  </div>
+const ContactBubbleIcon = ({ className = 'w-6 h-6' }) => (
+  <svg viewBox="0 0 28 26" className={className} fill="none" aria-hidden="true">
+    <path
+      d="M4 5.5C4 4.12 5.12 3 6.5 3H21.5C22.88 3 24 4.12 24 5.5V16.5C24 17.88 22.88 19 21.5 19H11L6 23V19H6.5C5.12 19 4 17.88 4 16.5V5.5Z"
+      stroke="#141414"
+      strokeWidth="2.4"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M8.5 8.5H19.5M8.5 12H19.5M8.5 15.2H15"
+      stroke="#141414"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
 );
+
+const StarburstBadge = ({ className = 'relative' }) => {
+  const outerPoints = Array.from({ length: 32 }, (_, i) => {
+    const angle = (i * Math.PI) / 16 - Math.PI / 2;
+    const r = i % 2 === 0 ? 64 : 50;
+    const x = 80 + r * Math.cos(angle);
+    const y = 94 + r * Math.sin(angle);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+
+  return (
+    <div className={className}>
+      <svg viewBox="0 0 182 182" aria-hidden="true">
+        {/* White die-cut sticker backing for badge + top-right sparkles */}
+        <polygon
+          points={outerPoints}
+          fill="#FFFFFF"
+          stroke="#FFFFFF"
+          strokeWidth="16"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M142 12C143 24 148 29 160 30C148 31 143 36 142 48C141 36 136 31 124 30C136 29 141 24 142 12Z"
+          fill="#FFFFFF"
+          stroke="#FFFFFF"
+          strokeWidth="10"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M161 39C161.6 46 164.6 49 171.6 49.6C164.6 50.2 161.6 53.2 161 60.2C160.4 53.2 157.4 50.2 150.4 49.6C157.4 49 160.4 46 161 39Z"
+          fill="#FFFFFF"
+          stroke="#FFFFFF"
+          strokeWidth="8"
+          strokeLinejoin="round"
+        />
+        {/* Subtle yellow starburst polygon with crisp black outline */}
+        <polygon
+          points={outerPoints}
+          fill="#FFE055"
+          stroke="#141414"
+          strokeWidth="3.6"
+          strokeLinejoin="round"
+        />
+        {/* Top-right white sparkles with black outline */}
+        <path
+          d="M142 12C143 24 148 29 160 30C148 31 143 36 142 48C141 36 136 31 124 30C136 29 141 24 142 12Z"
+          fill="#FFFFFF"
+          stroke="#141414"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M161 39C161.6 46 164.6 49 171.6 49.6C164.6 50.2 161.6 53.2 161 60.2C160.4 53.2 157.4 50.2 150.4 49.6C157.4 49 160.4 46 161 39Z"
+          fill="#FFFFFF"
+          stroke="#141414"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        {/* Small bottom-right white sparkle */}
+        <path
+          d="M150 132C150.4 136.8 152.6 139 157.4 139.4C152.6 139.8 150.4 142 150 146.8C149.6 142 147.4 139.8 142.6 139.4C147.4 139 149.6 136.8 150 132Z"
+          fill="#FFFFFF"
+          stroke="#141414"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        {/* Tiny inner drawn sparkles around LET'S TALK */}
+       
+      
+       
+        <path
+          d="M116 105C116.4 111 118.8 113.4 124.8 113.8C118.8 114.2 116.4 116.6 116 122.6C115.6 116.6 113.2 114.2 107.2 113.8C113.2 113.4 115.6 111 116 105Z"
+          fill="none"
+          stroke="#141414"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        {/* Crisp centered LET'S TALK text */}
+        <text
+          x="80"
+          y="87"
+          textAnchor="middle"
+          fill="#141414"
+          className="font-condensed"
+          fontSize="30"
+          letterSpacing="0.5"
+        >
+          LET&apos;S
+        </text>
+        <text
+          x="80"
+          y="119"
+          textAnchor="middle"
+          fill="#141414"
+          className="font-condensed"
+          fontSize="30"
+          letterSpacing="0.5"
+        >
+          TALK
+        </text>
+      </svg>
+    </div>
+  );
+};
 
 /* ─── Mini Client UI Previews (swap for real screenshots later) ─── */
 const ThrillHikersPreview = () => (
@@ -338,27 +506,49 @@ const Mascot = ({ pose, className = '', imgClassName = '', priority = false }) =
   </div>
 );
 
-const IconBtn = ({ icon, label }) => (
-  <button
-    type="button"
+const SocialIconLink = ({ type, href, label }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
     aria-label={label}
-    className="w-8 h-8 rounded-full border-2 border-ink bg-white shadow-[1.5px_1.5px_0_#141414] flex items-center justify-center text-ink hover:bg-brut-cyan transition-colors flex-shrink-0"
+    className="w-8 h-8 rounded-full border-2 border-ink bg-white shadow-[1.5px_1.5px_0_#141414] flex items-center justify-center text-ink hover:bg-brut-cyan transition-colors flex-shrink-0 no-underline"
   >
-    <span className="material-symbols-outlined text-base">{icon}</span>
-  </button>
+    <SocialSvg type={type} />
+  </a>
 );
 
 export default function Page() {
+  const [activeModal, setActiveModal] = useState(null);
+
+  useEffect(() => {
+    const onOpenModal = (e) => {
+      if (e?.detail === 'start-project' || e?.detail === 'book-call') {
+        setActiveModal(e.detail);
+      }
+    };
+    window.addEventListener('admeliora:modal', onOpenModal);
+    return () => window.removeEventListener('admeliora:modal', onOpenModal);
+  }, []);
+
   return (
     <main className="brut-page overflow-x-hidden relative">
       {/* Animated drifting graph-paper grid background */}
       <div className="brut-grid-bg" aria-hidden="true" />
 
       <Chatbot />
+      <ActionModals activeModal={activeModal} onClose={() => setActiveModal(null)} />
 
       <div className="relative z-10 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10">
         {/* ── Hero ── */}
-        <section className="pt-28 md:pt-32 pb-14 md:pb-16 grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
+        <section className="relative pt-28 md:pt-32 pb-14 md:pb-16 grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
+          <Sparkle className="w-5 h-5 absolute top-24 left-[44%] z-10 pointer-events-none" fill="#FFFFFF" />
+          <Sparkle className="w-4 h-4 absolute top-40 right-6 z-10 pointer-events-none" fill="#1CE3FF" />
+          <Sparkle className="w-6 h-6 absolute bottom-16 left-[42%] z-10 pointer-events-none" fill="#FFE055" />
+          <Sparkle className="w-4 h-4 absolute top-28 left-6 z-10 pointer-events-none" fill="#FFE055" />
+          <Sparkle className="w-6 h-6 absolute bottom-24 right-10 z-10 pointer-events-none" fill="#FFFFFF" />
+          <Sparkle className="w-3.5 h-3.5 absolute top-[54%] left-[48%] z-10 pointer-events-none" fill="#1CE3FF" />
+
           <div className="relative z-10 lg:w-[112%]">
             <h1 className="font-display text-white hero-title-shadow text-5xl sm:text-6xl md:text-[58px] lg:text-[72px] xl:text-[88px] 2xl:text-[100px] leading-[1.05] tracking-tight">
               Uncover Hidden
@@ -377,18 +567,20 @@ export default function Page() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="#contact"
-                className="brut-btn-rect bg-brut-cyan-bright text-ink text-xs md:text-sm lg:text-[15px] px-6 py-3 no-underline"
+              <button
+                type="button"
+                onClick={() => setActiveModal('start-project')}
+                className="brut-btn-rect bg-brut-cyan-bright text-ink text-xs md:text-sm lg:text-[15px] px-6 py-3"
               >
                 start a project
-              </a>
-              <Link
-                href="/book-consultation"
-                className="brut-btn-rect bg-white text-ink text-xs md:text-sm lg:text-[15px] px-6 py-3 no-underline"
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveModal('book-call')}
+                className="brut-btn-rect bg-white text-ink text-xs md:text-sm lg:text-[15px] px-6 py-3"
               >
                 book a call
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -422,6 +614,8 @@ export default function Page() {
         {/* ── What We Do (RIGHT OPTION: icon cards + Pick Your Superpower) ── */}
         <section id="what-we-do" className="pt-20 pb-16 scroll-mt-8 relative">
           <Sparkle className="w-6 h-6 absolute top-14 right-2" fill="#FFE055" />
+          <Sparkle className="w-4 h-4 absolute top-24 right-12" fill="#FFFFFF" />
+          <Sparkle className="w-5 h-5 absolute bottom-10 right-4" fill="#1CE3FF" />
 
           <FadeUp>
             <h2 className="font-display text-4xl md:text-5xl text-ink leading-none">
@@ -453,7 +647,7 @@ export default function Page() {
                         {s.title}
                       </h3>
                     </div>
-                    <ul className="mt-3 space-y-1 pl-4 list-disc font-body text-xs md:text-sm font-semibold text-ink/90">
+                    <ul className="mt-3 space-y-1 ml-[58px] pl-4 list-disc font-body text-xs md:text-sm font-semibold text-ink/90">
                       {s.items.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -466,7 +660,11 @@ export default function Page() {
         </section>
 
         {/* ── What We Did For Clients (Asymmetric Showcase) ── */}
-        <section id="work" className="py-16 scroll-mt-8">
+        <section id="work" className="py-16 scroll-mt-8 relative">
+          <Sparkle className="w-5 h-5 absolute top-12 right-10 pointer-events-none" fill="#FFFFFF" />
+          <Sparkle className="w-4 h-4 absolute top-20 right-4 pointer-events-none" fill="#FFE055" />
+          <Sparkle className="w-4 h-4 absolute bottom-8 left-4 pointer-events-none" fill="#1CE3FF" />
+          <Sparkle className="w-6 h-6 absolute bottom-6 right-1/3 pointer-events-none" fill="#FFFFFF" />
           <FadeUp>
             <h2 className="font-display text-4xl md:text-5xl text-ink leading-none">
               what we did for clients
@@ -590,8 +788,11 @@ export default function Page() {
             </svg>
 
             {/* Decorative sparkles */}
-            <Sparkle className="w-5 h-5 absolute -top-6 right-16 md:hidden" fill="#FFFFFF" />
-            <Sparkle className="w-4 h-4 absolute -bottom-5 left-2 md:hidden" fill="#1CE3FF" />
+            <Sparkle className="w-5 h-5 absolute -top-6 right-16" fill="#FFFFFF" />
+            <Sparkle className="w-4 h-4 absolute -top-10 right-6" fill="#1CE3FF" />
+            <Sparkle className="w-4 h-4 absolute -bottom-5 left-2" fill="#1CE3FF" />
+            <Sparkle className="w-5 h-5 absolute -bottom-6 right-1/4" fill="#FFE055" />
+            <Sparkle className="w-5 h-5 hidden md:block absolute -top-8 left-1/3" fill="#FFE055" />
 
             {/* Peeking mascot */}
             <div className="absolute right-1 -top-12 w-20 h-20 rotate-[-18deg] md:left-1/2 md:right-auto md:-translate-x-1/3 md:top-1/2 md:-translate-y-1/3 md:w-32 md:h-32 md:rotate-[-30deg] z-10 pointer-events-none">
@@ -614,8 +815,16 @@ export default function Page() {
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-                      <IconBtn icon="photo_camera" label={`${t.name} Instagram`} />
-                      <IconBtn icon="share" label={`Share ${t.name}`} />
+                      <SocialIconLink
+                        type="instagram"
+                        href={t.instagram}
+                        label={`${t.name} Instagram`}
+                      />
+                      <SocialIconLink
+                        type="linkedin"
+                        href={t.linkedin}
+                        label={`${t.name} LinkedIn`}
+                      />
                     </div>
                   </div>
                 </FadeUp>
@@ -624,49 +833,72 @@ export default function Page() {
           </div>
         </section>
 
-        {/* ── Bottom CTA (RIGHT OPTION: tilted white card + starburst + lightning bolt) ── */}
-        <section id="contact" className="py-16 md:py-24 grid md:grid-cols-2 gap-10 md:gap-8 items-center scroll-mt-8">
-          {/* Left thinking robot with sparkles + lightning bolt */}
-          <div className="relative flex items-center justify-center">
-            <Sparkle className="w-6 h-6 absolute top-10 right-14" fill="#1CE3FF" />
-            <Sparkle className="w-4 h-4 absolute top-24 right-8" fill="#FFE055" />
-            <LightningBolt className="w-14 h-20 absolute bottom-4 left-4 md:left-10 z-20 -rotate-6" />
-            <Mascot pose="think" className="w-full h-[350px] md:h-[460px]" />
-          </div>
+        {/* ── Bottom CTA (matched exactly to reference banner) ── */}
+        <section id="contact" className="cta-banner scroll-mt-8">
+          <div className="cta-grid">
+            {/* Left thinking robot with exact cyan sparkles, cheek dots, and die-cut lightning bolt */}
+            <div className="cta-mascot-col">
+              <div className="cta-mascot-shadow" aria-hidden="true" />
+              <Sparkle className="cta-spark-head" fill="#20D8E8" />
+              <Sparkle className="cta-spark-elbow" fill="#20D8E8" />
+              <svg
+                viewBox="0 0 36 38"
+                className="cta-dots"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="7" r="2.2" fill="#141414" />
+                <circle cx="24" cy="12" r="1.9" fill="#141414" />
+                <circle cx="14" cy="20" r="1.6" fill="#141414" />
+                <circle cx="27" cy="24" r="2.1" fill="#141414" />
+                <circle cx="10" cy="31" r="1.5" fill="#141414" />
+                <circle cx="21" cy="33" r="1.3" fill="#141414" />
+              </svg>
+              <LightningBolt className="cta-bolt" />
+              <Mascot
+                pose="think"
+                className="cta-mascot-wrap"
+                imgClassName="cta-mascot-img"
+              />
+            </div>
 
-          {/* Right tilted brutalist CTA card */}
-          <FadeUp className="relative max-w-lg mx-auto md:mx-0 w-full">
-            <Sparkle className="w-6 h-6 absolute right-1 sm:-right-5 top-1/2 z-20 pointer-events-none" fill="#FFFFFF" />
-            <Sparkle className="w-4 h-4 absolute right-3 sm:-right-2 top-[58%] z-20 pointer-events-none" fill="#FFE055" />
+            {/* Right tilted brutalist white CTA card */}
+            <div className="cta-card-col">
+              <Sparkle className="cta-card-spark-sm" fill="#FFFFFF" />
+              <Sparkle className="cta-card-spark-lg" fill="#FFFFFF" />
 
-            <div className="relative bg-white border-[3px] border-ink shadow-[8px_8px_0_#141414] rounded-sm p-8 md:p-10 pb-12 md:rotate-[2.5deg]">
-              {/* Starburst sticker */}
-              <StarburstBadge className="absolute -top-10 -right-6 md:-top-12 md:-right-10 z-20" />
+              <div className="cta-card">
+                <StarburstBadge className="cta-starburst" />
 
-              <h2 className="font-display uppercase text-brut-cyan-bright text-4xl sm:text-5xl lg:text-[52px] leading-[0.98] tracking-tight">
-                GOT A PROBLEM?
-                <br />
-                LET&apos;S BUILD IT.
-              </h2>
+                <h2 className="cta-headline">
+                  GOT A PROBLEM?
+                  <br />
+                  LET&apos;S BUILD IT.
+                </h2>
 
-              <p className="mt-5 font-body text-sm md:text-[15px] font-semibold leading-relaxed text-ink max-w-sm">
-                We bridge the gap between complex data and actionable automation. At Ad Meliora, we engineer custom AI.
-              </p>
+                <p className="cta-body">
+                  We bridge the gap between complex data
+                  <br className="hidden sm:inline" />{' '}
+                  and actionable automation.
+                  <br className="hidden sm:inline" />{' '}
+                  At Ad Meliora, we engineer custom AI
+                </p>
 
-              {/* Overlapping CTA pill button */}
-              <div className="mt-7 md:mt-0 md:absolute md:-bottom-5 md:left-8">
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="brut-btn bg-brut-cyan-bright text-ink text-xs md:text-sm uppercase px-7 py-3 no-underline"
-                >
-                  <span className="material-symbols-outlined text-base">chat</span>
-                  Contact Us
-                </a>
+                <div className="cta-btn-anchor">
+                  <div className="cta-btn-wrap">
+                    <span aria-hidden="true" className="cta-btn-shadow" />
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal('contact')}
+                      className="cta-btn"
+                    >
+                      <ContactBubbleIcon className="cta-btn-icon" />
+                      CONTACT US
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-          </FadeUp>
+          </div>
         </section>
       </div>
 

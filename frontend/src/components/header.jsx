@@ -1,8 +1,9 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-export const WHATSAPP_URL = 'https://wa.me/?text=Hi%20Ad%20Meliora%2C%20I%20have%20a%20problem%20to%20solve';
+export { WHATSAPP_URL } from '../lib/contact';
 
 const NAV_LINKS = [
   { label: 'What We Do', href: '/#what-we-do', id: 'what-we-do' },
@@ -12,8 +13,17 @@ const NAV_LINKS = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
   const [active, setActive] = useState('what-we-do');
   const [open, setOpen] = useState(false);
+
+  const handleStartProject = (e) => {
+    setOpen(false);
+    if (pathname === '/') {
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('admeliora:modal', { detail: 'start-project' }));
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -60,12 +70,13 @@ export default function Header() {
 
         {/* Right CTA (desktop only) */}
         <div className="pointer-events-auto hidden md:flex justify-self-end">
-          <a
-            href="/#contact"
+          <Link
+            href="/start-project"
+            onClick={handleStartProject}
             className="brut-btn bg-brut-cyan-bright text-ink text-xs leading-none uppercase px-5 py-3 no-underline"
           >
             Start a Project
-          </a>
+          </Link>
         </div>
 
         {/* Hamburger button (mobile only) */}
@@ -93,13 +104,13 @@ export default function Header() {
               {l.label}
             </a>
           ))}
-          <a
-            href="/#contact"
-            onClick={() => setOpen(false)}
+          <Link
+            href="/start-project"
+            onClick={handleStartProject}
             className="brut-btn bg-brut-cyan-bright text-ink text-xs uppercase px-4 py-2.5 mt-1 justify-center no-underline"
           >
             Start a Project
-          </a>
+          </Link>
         </div>
       )}
     </header>
