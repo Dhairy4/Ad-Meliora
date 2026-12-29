@@ -36,17 +36,56 @@ const SERVICES = [
   {
     icon: 'globe',
     title: 'WEB PORTAL',
-    items: ['Custom Website', 'Client Dashboards', 'Internal Tools'],
+    items: [
+      {
+        name: 'Custom Website',
+        desc: 'High-converting sites built for speed, clarity, and brand recall.',
+      },
+      {
+        name: 'Client Dashboards',
+        desc: 'Clean, real-time portals where clients track progress effortlessly.',
+      },
+      {
+        name: 'Internal Tools',
+        desc: 'Tailored web apps that streamline ops and replace messy spreadsheets.',
+      },
+    ],
   },
   {
     icon: 'headset',
     title: 'SUPPORT ASSISTANTS',
-    items: ['Voice Concierge', 'Smart Booking', '24/7 Chat & DM care'],
+    items: [
+      {
+        name: 'Voice Concierge',
+        desc: 'Natural AI callers that answer questions and route leads instantly.',
+      },
+      {
+        name: 'Smart Booking',
+        desc: 'Automated scheduling that qualifies prospects and fills your calendar.',
+      },
+      {
+        name: '24/7 Chat & DM care',
+        desc: 'Always-on assistants resolving inquiries across your site and socials.',
+      },
+    ],
   },
   {
     icon: 'gear',
     title: 'AUTOMATION',
-    items: ['Private Brain', 'Smart CRM', 'Workflow Autopilot'],
+    items: [
+      {
+        name: 'Private Brain',
+        desc: 'Secure AI knowledge bases trained on your internal docs and SOPs.',
+      },
+      {
+        name: 'Smart CRM',
+        desc: 'Self-updating pipelines that tag, score, and follow up with every lead.',
+      },
+      {
+        name: 'Workflow Autopilot',
+        desc: 'Connected automations that wipe out repetitive busywork across your stack.',
+      },
+    ],
   },
 ];
 
@@ -646,9 +685,13 @@ export default function Page() {
                         {s.title}
                       </h3>
                     </div>
-                    <ul className="mt-3 space-y-1 ml-[58px] pl-4 list-disc font-body text-xs md:text-sm font-semibold text-ink/90">
+                    <ul className="mt-3 space-y-2 ml-[58px] pl-4 list-disc font-body text-xs md:text-sm text-ink/85">
                       {s.items.map((item) => (
-                        <li key={item}>{item}</li>
+                        <li key={item.name} className="leading-snug">
+                          <span className="font-bold text-ink">{item.name}</span>
+                          <span className="text-ink/50"> — </span>
+                          <span>{item.desc}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
