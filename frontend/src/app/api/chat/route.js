@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { Langfuse } from 'langfuse'
+import { validateChatMessages } from '../../../lib/validation'
+import { checkRateLimit, getClientIp, RATE_LIMITS } from '../../../lib/rate-limit'
 
 // Initialize Langfuse client
 const langfuse = new Langfuse({
@@ -13,9 +15,30 @@ const langfuse = new Langfuse({
 export async function POST(request) {
   const startTime = Date.now()
   let trace = null
-  
+
+  const { allowed, retryAfterSeconds } = checkRateLimit(
+    `chat:${getClientIp(request)}`,
+    RATE_LIMITS.chat.limit,
+    RATE_LIMITS.chat.windowMs
+  )
+  if (!allowed) {
+    return NextResponse.json(
+      { error: 'Too many messages. Please wait a moment and try again.' },
+      { status: 429, headers: { 'Retry-After': String(retryAfterSeconds) } }
+    )
+  }
+
   try {
     const { messages, sessionId, userId } = await request.json()
+
+    const chatValidation = validateChatMessages(messages)
+    if (!chatValidation.valid) {
+      return NextResponse.json(
+        { error: Object.values(chatValidation.errors)[0], errors: chatValidation.errors },
+        { status: 400 }
+      )
+    }
+    const validMessages = chatValidation.messages
 
     // Create a trace for this conversation turn
     trace = langfuse.trace({
@@ -62,7 +85,7 @@ CHATBOT GUIDELINES:
 
     const groqMessages = [
       { role: 'system', content: systemPrompt },
-      ...messages.map(msg => ({
+      ...validMessages.map(msg => ({
         role: msg.role === 'assistant' || msg.role === 'bot' || msg.role === 'model' ? 'assistant' : 'user',
         content: msg.text || ''
       }))

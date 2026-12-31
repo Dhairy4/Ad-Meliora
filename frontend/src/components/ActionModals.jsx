@@ -3,12 +3,18 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CONTACT_CHANNELS } from '../lib/contact';
-import { validateBookCall, validateStartProject } from '../lib/validation';
+import { LIMITS, TIME_SLOTS, validateBookCall, validateStartProject } from '../lib/validation';
 
 function BookCallForm({ onClose }) {
   const [step, setStep] = useState(1);
-  const [formData, setFormData] = useState({ name: '', phone: '', notes: '' });
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    notes: '',
+    preferredTime: '',
+  });
   const [errors, setErrors] = useState({});
+  const [serverError, setServerError] = useState('');
   const [status, setStatus] = useState('idle');
 
   const handleChange = (e) => {
@@ -24,9 +30,10 @@ function BookCallForm({ onClose }) {
   };
 
   const handleNext = () => {
+    const { errors: validationErrors } = validateBookCall(formData);
     if (step === 1) {
-      if (!formData.name.trim()) {
-        setErrors({ name: 'Please enter your name.' });
+      if (validationErrors.name) {
+        setErrors({ name: validationErrors.name });
         return;
       }
       setErrors({});
@@ -34,7 +41,6 @@ function BookCallForm({ onClose }) {
       return;
     }
     if (step === 2) {
-      const { errors: validationErrors } = validateBookCall(formData);
       if (validationErrors.phone) {
         setErrors({ phone: validationErrors.phone });
         return;
@@ -49,10 +55,13 @@ function BookCallForm({ onClose }) {
     const { valid, errors: validationErrors } = validateBookCall(formData);
     if (!valid) {
       setErrors(validationErrors);
-      setStep(1);
+      if (validationErrors.name) setStep(1);
+      else if (validationErrors.phone) setStep(2);
+      else setStep(3);
       return;
     }
     setErrors({});
+    setServerError('');
     setStatus('loading');
     try {
       const res = await fetch('/api/book-consultation', {
@@ -60,11 +69,15 @@ function BookCallForm({ onClose }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      if (!res.ok) throw new Error('Failed');
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || 'Failed');
+      }
       setStatus('success');
-      setFormData({ name: '', phone: '', notes: '' });
+      setFormData({ name: '', phone: '', notes: '', preferredTime: '' });
       setStep(1);
-    } catch {
+    } catch (err) {
+      setServerError(err?.message && err.message !== 'Failed' ? err.message : '');
       setStatus('error');
     }
   };
@@ -119,6 +132,7 @@ function BookCallForm({ onClose }) {
               id="modal-call-name"
               name="name"
               type="text"
+              maxLength={LIMITS.name}
               value={formData.name}
               onChange={handleChange}
               placeholder="e.g. Aarav Sharma"
@@ -148,6 +162,7 @@ function BookCallForm({ onClose }) {
               id="modal-call-phone"
               name="phone"
               type="tel"
+              maxLength={LIMITS.phone}
               value={formData.phone}
               onChange={handleChange}
               placeholder="+91 98765 43210"
@@ -185,21 +200,62 @@ function BookCallForm({ onClose }) {
 
           <div className="flex flex-col gap-1">
             <label htmlFor="modal-call-notes" className="font-brut text-xs font-extrabold uppercase tracking-wider text-ink">
-              Best time / quick note (optional)
+              Quick note (optional)
             </label>
             <textarea
               id="modal-call-notes"
               name="notes"
               rows={3}
+              maxLength={LIMITS.notes}
               value={formData.notes}
               onChange={handleChange}
-              placeholder="e.g. After 4 PM IST, looking to automate support..."
+              placeholder="e.g. Looking to automate support..."
               className="w-full px-3.5 py-2.5 rounded-xl border-[2.5px] border-ink bg-white font-body text-sm font-semibold text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brut-cyan resize-y"
             />
+            {errors.notes && <p className="text-xs font-bold text-red-600">{errors.notes}</p>}
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <span className="font-brut text-xs font-extrabold uppercase tracking-wider text-ink">
+              Preferred Time (optional)
+            </span>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Preferred time interval">
+              {TIME_SLOTS.map((slot) => {
+                const selected = formData.preferredTime === slot;
+                return (
+                  <button
+                    key={slot}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => {
+                      setFormData((prev) => ({
+                        ...prev,
+                        preferredTime: selected ? '' : slot,
+                      }));
+                      if (errors.preferredTime) {
+                        setErrors((prev) => {
+                          const next = { ...prev };
+                          delete next.preferredTime;
+                          return next;
+                        });
+                      }
+                    }}
+                    className={`px-3 py-2 rounded-xl border-2 border-ink font-brut text-xs font-bold transition-all ${
+                      selected
+                        ? 'bg-brut-cyan text-ink shadow-[2px_2px_0_#141414]'
+                        : 'bg-white text-ink hover:bg-canvas/50'
+                    }`}
+                  >
+                    {slot}
+                  </button>
+                );
+              })}
+            </div>
+            {errors.preferredTime && <p className="text-xs font-bold text-red-600">{errors.preferredTime}</p>}
           </div>
 
           {status === 'error' && (
-            <p className="text-xs font-bold text-red-600">Something went wrong. Please try again.</p>
+            <p className="text-xs font-bold text-red-600">{serverError || 'Something went wrong. Please try again.'}</p>
           )}
 
           <div className="flex gap-3 mt-1">
@@ -234,6 +290,7 @@ function StartProjectForm({ onClose }) {
     email: '',
   });
   const [errors, setErrors] = useState({});
+  const [serverError, setServerError] = useState('');
   const [status, setStatus] = useState('idle');
 
   const handleChange = (e) => {
@@ -274,6 +331,7 @@ function StartProjectForm({ onClose }) {
       return;
     }
     setErrors({});
+    setServerError('');
     setStatus('loading');
     try {
       const res = await fetch('/api/start-project', {
@@ -281,11 +339,15 @@ function StartProjectForm({ onClose }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      if (!res.ok) throw new Error('Failed');
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || 'Failed');
+      }
       setStatus('success');
       setFormData({ name: '', lookingFor: '', phone: '', email: '' });
       setStep(1);
-    } catch {
+    } catch (err) {
+      setServerError(err?.message && err.message !== 'Failed' ? err.message : '');
       setStatus('error');
     }
   };
@@ -340,6 +402,7 @@ function StartProjectForm({ onClose }) {
               id="modal-proj-name"
               name="name"
               type="text"
+              maxLength={LIMITS.name}
               value={formData.name}
               onChange={handleChange}
               placeholder="Your full name"
@@ -368,6 +431,7 @@ function StartProjectForm({ onClose }) {
               id="modal-proj-looking"
               name="lookingFor"
               rows={3}
+              maxLength={LIMITS.lookingFor}
               value={formData.lookingFor}
               onChange={handleChange}
               placeholder="e.g. Custom website, AI support assistant, automation..."
@@ -405,6 +469,7 @@ function StartProjectForm({ onClose }) {
               id="modal-proj-phone"
               name="phone"
               type="tel"
+              maxLength={LIMITS.phone}
               value={formData.phone}
               onChange={handleChange}
               placeholder="+91 98765 43210"
@@ -442,6 +507,7 @@ function StartProjectForm({ onClose }) {
               id="modal-proj-email"
               name="email"
               type="email"
+              maxLength={LIMITS.email}
               value={formData.email}
               onChange={handleChange}
               placeholder="you@company.com"
@@ -451,7 +517,7 @@ function StartProjectForm({ onClose }) {
           </div>
 
           {status === 'error' && (
-            <p className="text-xs font-bold text-red-600">Something went wrong. Please try again.</p>
+            <p className="text-xs font-bold text-red-600">{serverError || 'Something went wrong. Please try again.'}</p>
           )}
 
           <div className="flex gap-3 mt-1">

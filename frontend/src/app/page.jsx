@@ -65,7 +65,7 @@ const SERVICES = [
       },
       {
         name: '24/7 Chat & DM care',
-        desc: 'Always-on assistants resolving inquiries across your site and socials.',
+        desc: 'Always-on assistants resolving inquiries across web and socials.',
       },
     ],
   },
@@ -83,7 +83,7 @@ const SERVICES = [
       },
       {
         name: 'Workflow Autopilot',
-        desc: 'Connected automations that wipe out repetitive busywork across your stack.',
+        desc: 'End-to-end automations that eliminate repetitive busywork.',
       },
     ],
   },
@@ -116,7 +116,7 @@ const TEAM = [
     name: 'ANGEL GOR',
     role: 'Creative Director & Conversion Design',
     tilt: 'md:-rotate-[2.5deg] hover:rotate-0',
-    instagram: 'https://www.instagram.com/its.angelgor?lqvp=NTlqYTY4N2J2eWti',
+    instagram: 'https://www.instagram.com/its.angelgor',
     linkedin: 'https://www.linkedin.com/in/angel-gor/',
   },
   {
@@ -124,7 +124,7 @@ const TEAM = [
     name: 'DHAIRYA MEHTA',
     role: 'AI Systems & Automation Lead',
     tilt: 'md:-rotate-[2.5deg] hover:rotate-0',
-    instagram: 'https://www.instagram.com/dhairya.tech?avpt=ZG53NTZqdHhhYmt5',
+    instagram: 'https://www.instagram.com/dhairya.tech',
     linkedin: 'https://www.linkedin.com/in/dhairya--mehta/',
   },
   {
@@ -132,7 +132,7 @@ const TEAM = [
     name: 'RUDRA SUTHAR',
     role: 'Frontend & Product Engineering',
     tilt: 'md:-rotate-[1.5deg] hover:rotate-0',
-    instagram: 'https://www.instagram.com/rudra.suthar_official?gwpx=MWM4cWs0YmM0d29oNg==',
+    instagram: 'https://www.instagram.com/rudra.suthar_official',
     linkedin: 'https://www.linkedin.com/in/rudra-suthar-a77878316/',
   },
   {
@@ -162,19 +162,19 @@ const ServiceIcon = ({ type }) => {
   if (type === 'globe') {
     return (
       <svg viewBox="0 0 48 48" className="w-11 h-11 flex-shrink-0" fill="none" aria-hidden="true">
-        <circle cx="24" cy="24" r="19" stroke="#19A7CE" strokeWidth="2.6" />
-        <ellipse cx="24" cy="24" rx="9" ry="19" stroke="#19A7CE" strokeWidth="2.4" />
-        <path d="M6 19h36M6 29h36M24 5v38" stroke="#19A7CE" strokeWidth="2.2" />
+        <circle cx="24" cy="24" r="19" stroke="#19C4EB" strokeWidth="2.6" />
+        <ellipse cx="24" cy="24" rx="9" ry="19" stroke="#19C4EB" strokeWidth="2.4" />
+        <path d="M6 19h36M6 29h36M24 5v38" stroke="#19C4EB" strokeWidth="2.2" />
       </svg>
     );
   }
   if (type === 'headset') {
     return (
       <svg viewBox="0 0 48 48" className="w-11 h-11 flex-shrink-0" fill="none" aria-hidden="true">
-        <path d="M10 26v-3a14 14 0 0 1 28 0v3" stroke="#19A7CE" strokeWidth="4" strokeLinecap="round" />
-        <rect x="6" y="22" width="8" height="14" rx="4" fill="#19A7CE" />
-        <rect x="34" y="22" width="8" height="14" rx="4" fill="#19A7CE" />
-        <path d="M36 35c0 5-5 7-11 7h-2" stroke="#19A7CE" strokeWidth="3" strokeLinecap="round" />
+        <path d="M10 26v-3a14 14 0 0 1 28 0v3" stroke="#19C4EB" strokeWidth="4" strokeLinecap="round" />
+        <rect x="6" y="22" width="8" height="14" rx="4" fill="#19C4EB" />
+        <rect x="34" y="22" width="8" height="14" rx="4" fill="#19C4EB" />
+        <path d="M36 35c0 5-5 7-11 7h-2" stroke="#19C4EB" strokeWidth="3" strokeLinecap="round" />
       </svg>
     );
   }
@@ -182,7 +182,7 @@ const ServiceIcon = ({ type }) => {
     <svg viewBox="0 0 48 48" className="w-11 h-11 flex-shrink-0" fill="none" aria-hidden="true">
       <path
         d="M20.5 6h7l1.2 4.8a13.5 13.5 0 0 1 3.7 1.5l4.3-2.5 5 5-2.5 4.3a13.5 13.5 0 0 1 1.5 3.7L45 24v7l-4.8 1.2a13.5 13.5 0 0 1-1.5 3.7l2.5 4.3-5 5-4.3-2.5a13.5 13.5 0 0 1-3.7 1.5L27 48h-7l-1.2-4.8a13.5 13.5 0 0 1-3.7-1.5l-4.3 2.5-5-5 2.5-4.3a13.5 13.5 0 0 1-1.5-3.7L2 30v-7l4.8-1.2a13.5 13.5 0 0 1 1.5-3.7L5.8 13.8l5-5 4.3 2.5a13.5 13.5 0 0 1 3.7-1.5L20.5 6Z"
-        fill="#19A7CE"
+        fill="#19C4EB"
         transform="translate(0.5 -2) scale(0.96)"
       />
       <circle cx="23.5" cy="24" r="7" fill="#FFFFFF" />
@@ -284,7 +284,7 @@ const LightningBolt = ({ className = '' }) => (
     {/* Main cyan bolt with crisp black outline */}
     <path
       d="M52 14L18 66H44L31 114L72 56H48L52 14Z"
-      fill="#19E5DE"
+      fill="#19C4EB"
       stroke="#141414"
       strokeWidth="4.2"
       strokeLinejoin="round"
@@ -488,21 +488,21 @@ const ThrillHikersPreview = () => (
 );
 
 const ClayGlazePreview = () => (
-  <div className="relative h-32 md:h-36 bg-gradient-to-br from-[#EFE6DA] via-[#E5D7C6] to-[#D4BDA4] p-3 flex items-center justify-between gap-3 overflow-hidden">
+  <div className="relative flex-1 min-h-[140px] bg-gradient-to-br from-[#EFE6DA] via-[#E5D7C6] to-[#D4BDA4] p-4 flex items-center justify-between gap-3 overflow-hidden">
     <div className="flex-1 min-w-0">
       <p className="text-[8px] font-bold tracking-widest uppercase text-stone-600">Ad Meliora —</p>
       <p className="font-body text-sm md:text-base font-bold text-stone-800 leading-tight">
         CERAMIC STUDIO
       </p>
-      <div className="mt-2 bg-[#A37B5C]/90 rounded-sm p-2 flex items-end justify-around h-14">
-        <div className="w-4 h-7 rounded-t-full bg-[#E9DDD0]" />
-        <div className="w-5 h-9 rounded-t-full bg-[#C28258]" />
-        <div className="w-3.5 h-6 rounded-t-full bg-[#8D5538]" />
-        <div className="w-4 h-8 rounded-t-full bg-[#DFCFC0]" />
+      <div className="mt-2.5 bg-[#A37B5C]/90 rounded-sm p-2 flex items-end justify-around h-16">
+        <div className="w-4 h-8 rounded-t-full bg-[#E9DDD0]" />
+        <div className="w-5 h-10 rounded-t-full bg-[#C28258]" />
+        <div className="w-3.5 h-7 rounded-t-full bg-[#8D5538]" />
+        <div className="w-4 h-9 rounded-t-full bg-[#DFCFC0]" />
       </div>
     </div>
-    <div className="w-16 h-full hidden sm:flex flex-col items-center justify-center gap-1.5 opacity-90">
-      <div className="w-10 h-10 rounded-full bg-[#B76E4A] border border-stone-700/20 shadow-inner" />
+    <div className="w-16 h-full hidden sm:flex flex-col items-center justify-center gap-1.5 opacity-90 flex-shrink-0">
+      <div className="w-11 h-11 rounded-full bg-[#B76E4A] border border-stone-700/20 shadow-inner" />
       <div className="w-12 h-3 rounded-full bg-[#E4D5C7]" />
     </div>
   </div>
@@ -581,11 +581,11 @@ export default function Page() {
         {/* ── Hero ── */}
         <section className="relative pt-28 md:pt-32 pb-14 md:pb-16 grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
           <Sparkle className="w-5 h-5 absolute top-24 left-[44%] z-10 pointer-events-none" fill="#FFFFFF" />
-          <Sparkle className="w-4 h-4 absolute top-40 right-6 z-10 pointer-events-none" fill="#1CE3FF" />
+          <Sparkle className="w-4 h-4 absolute top-40 right-6 z-10 pointer-events-none" fill="#19C4EB" />
           <Sparkle className="w-6 h-6 absolute bottom-16 left-[42%] z-10 pointer-events-none" fill="#FFE055" />
           <Sparkle className="w-4 h-4 absolute top-28 left-6 z-10 pointer-events-none" fill="#FFE055" />
           <Sparkle className="w-6 h-6 absolute bottom-24 right-10 z-10 pointer-events-none" fill="#FFFFFF" />
-          <Sparkle className="w-3.5 h-3.5 absolute top-[54%] left-[48%] z-10 pointer-events-none" fill="#1CE3FF" />
+          <Sparkle className="w-3.5 h-3.5 absolute top-[54%] left-[48%] z-10 pointer-events-none" fill="#19C4EB" />
 
           <div className="relative z-10 lg:w-[112%]">
             <h1 className="font-display text-white hero-title-shadow text-5xl sm:text-6xl md:text-[58px] lg:text-[72px] xl:text-[88px] 2xl:text-[100px] leading-[1.05] tracking-tight">
@@ -634,14 +634,14 @@ export default function Page() {
       </div>
 
       {/* ── Marquee Ticker Strip ── */}
-      <div className="relative z-10 -mx-6 my-4 -rotate-[1.5deg] bg-[#111518] border-y-[2.5px] border-ink overflow-hidden py-3 shadow-[0_4px_0_rgba(20,20,20,0.2)]">
-        <div className="brut-marquee flex w-max gap-10 whitespace-nowrap">
+      <div className="relative z-10 -mx-6 my-6 -rotate-[1.5deg] bg-[#111518] border-y-[3px] border-ink overflow-hidden py-5 md:py-6 shadow-[0_5px_0_rgba(20,20,20,0.22)]">
+        <div className="brut-marquee flex w-max gap-12 md:gap-14 whitespace-nowrap">
           {[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map((m, i) => (
             <span
               key={i}
-              className="font-brut text-xs font-bold uppercase tracking-wider text-white flex items-center gap-3"
+              className="font-brut text-sm md:text-base lg:text-lg font-bold uppercase tracking-wider text-white flex items-center gap-4"
             >
-              <span className="text-brut-cyan-bright text-sm leading-none">✦</span>
+              <span className="text-brut-cyan-bright text-lg md:text-xl leading-none">✦</span>
               {m}
             </span>
           ))}
@@ -650,10 +650,10 @@ export default function Page() {
 
       <div className="relative z-10 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10">
         {/* ── What We Do (RIGHT OPTION: icon cards + Pick Your Superpower) ── */}
-        <section id="what-we-do" className="pt-20 pb-16 scroll-mt-8 relative">
+        <section id="what-we-do" className="pt-20 pb-16 scroll-mt-24 relative">
           <Sparkle className="w-6 h-6 absolute top-14 right-2" fill="#FFE055" />
           <Sparkle className="w-4 h-4 absolute top-24 right-12" fill="#FFFFFF" />
-          <Sparkle className="w-5 h-5 absolute bottom-10 right-4" fill="#1CE3FF" />
+          <Sparkle className="w-5 h-5 absolute bottom-10 right-4" fill="#19C4EB" />
 
           <FadeUp>
             <h2 className="font-display text-4xl md:text-5xl text-ink leading-none">
@@ -661,7 +661,7 @@ export default function Page() {
             </h2>
           </FadeUp>
 
-          <div className="mt-10 grid md:grid-cols-2 gap-10 items-center">
+          <div className="mt-10 grid md:grid-cols-[minmax(300px,36%)_1fr] lg:grid-cols-[minmax(420px,35%)_1fr] xl:grid-cols-[500px_1fr] gap-6 items-center">
             {/* Left laptop mascot anchored flush to the left viewport edge */}
             <div className="relative flex items-end justify-start -ml-5 md:ml-[calc(-2rem-max(0px,(100vw-1680px)/2))] lg:ml-[calc(-2.5rem-max(0px,(100vw-1680px)/2))]">
               <Sparkle className="w-5 h-5 absolute top-10 left-8 z-10" fill="#FFE46B" />
@@ -669,13 +669,13 @@ export default function Page() {
               <Sparkle className="w-7 h-7 absolute bottom-20 right-6 z-10" fill="#FFE055" />
               <Mascot
                 pose="laptop"
-                className="w-full h-[380px] sm:h-[440px] md:h-[500px] lg:h-[560px]"
-                imgClassName="object-left-bottom origin-bottom-left scale-[1.08] md:scale-[1.14] lg:scale-[1.22]"
+                className="w-full h-[380px] sm:h-[440px] md:h-[480px] lg:h-[540px]"
+                imgClassName="object-left-bottom origin-bottom-left scale-[1.05] md:scale-[1.12] lg:scale-[1.16]"
               />
             </div>
 
-            {/* Right icon cards */}
-            <div className="flex flex-col gap-5">
+            {/* Right icon cards stretched into the middle gap */}
+            <div className="flex flex-col gap-5 min-w-0">
               {SERVICES.map((s, i) => (
                 <FadeUp key={s.title} delay={i * 0.1}>
                   <div className="brut-card p-5 md:px-6 md:py-5">
@@ -685,7 +685,7 @@ export default function Page() {
                         {s.title}
                       </h3>
                     </div>
-                    <ul className="mt-3 space-y-2 ml-[58px] pl-4 list-disc font-body text-xs md:text-sm text-ink/85">
+                    <ul className="mt-3 space-y-2 ml-4 sm:ml-[54px] pl-2 list-disc font-body text-xs md:text-[13.5px] lg:text-sm text-ink/85">
                       {s.items.map((item) => (
                         <li key={item.name} className="leading-snug">
                           <span className="font-bold text-ink">{item.name}</span>
@@ -702,10 +702,10 @@ export default function Page() {
         </section>
 
         {/* ── What We Did For Clients (Asymmetric Showcase) ── */}
-        <section id="work" className="py-16 scroll-mt-8 relative">
-          <Sparkle className="w-5 h-5 absolute top-12 right-10 pointer-events-none" fill="#FFFFFF" />
-          <Sparkle className="w-4 h-4 absolute top-20 right-4 pointer-events-none" fill="#FFE055" />
-          <Sparkle className="w-4 h-4 absolute bottom-8 left-4 pointer-events-none" fill="#1CE3FF" />
+        <section id="work" className="py-16 scroll-mt-24 relative">
+          <Sparkle className="w-5 h-5 absolute top-14 right-36 pointer-events-none" fill="#FFFFFF" />
+          <Sparkle className="w-4 h-4 absolute top-20 right-28 pointer-events-none" fill="#FFE055" />
+          <Sparkle className="w-4 h-4 absolute bottom-8 left-4 pointer-events-none" fill="#19C4EB" />
           <Sparkle className="w-6 h-6 absolute bottom-6 right-1/3 pointer-events-none" fill="#FFFFFF" />
           <FadeUp>
             <h2 className="font-display text-4xl md:text-5xl text-ink leading-none">
@@ -713,30 +713,30 @@ export default function Page() {
             </h2>
           </FadeUp>
 
-          <div className="mt-8 flex md:grid md:grid-flow-col md:auto-cols-[minmax(340px,42%)] xl:auto-cols-[minmax(400px,38%)] gap-6 overflow-x-auto no-scrollbar pb-4 flex-col md:flex-row">
-            {/* Tall card 1 */}
-            <FadeUp delay={0.05} className="w-full md:h-full">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {/* Left tall card */}
+            <FadeUp delay={0.05} className="h-full">
               <ProjectCard tag="E-Commerce" title="Thrill Hikers" tall>
                 <ThrillHikersPreview />
               </ProjectCard>
             </FadeUp>
 
             {/* Middle stacked pair */}
-            <div className="flex flex-col gap-6 w-full">
-              <FadeUp delay={0.1}>
-                <ProjectCard tag="DTC Artisan" title="Clay & Glaze">
+            <div className="flex flex-col gap-6 h-full">
+              <FadeUp delay={0.1} className="flex-1 flex flex-col">
+                <ProjectCard tag="DTC Artisan" title="Clay & Glaze" tall>
                   <ClayGlazePreview />
                 </ProjectCard>
               </FadeUp>
-              <FadeUp delay={0.15}>
-                <ProjectCard tag="DTC Artisan" title="Clay & Glaze">
+              <FadeUp delay={0.15} className="flex-1 flex flex-col">
+                <ProjectCard tag="DTC Artisan" title="Clay & Glaze" tall>
                   <ClayGlazePreview />
                 </ProjectCard>
               </FadeUp>
             </div>
 
-            {/* Tall card 3 (peeks off right edge on desktop like mockup) */}
-            <FadeUp delay={0.2} className="hidden md:block md:h-full">
+            {/* Right tall card */}
+            <FadeUp delay={0.2} className="h-full">
               <ProjectCard tag="E-Commerce" title="Thrill Hikers" tall>
                 <ThrillHikersPreview />
               </ProjectCard>
@@ -745,7 +745,7 @@ export default function Page() {
         </section>
 
         {/* ── How We Do ── */}
-        <section id="process" className="py-16 scroll-mt-8">
+        <section id="process" className="py-16 scroll-mt-24">
           <FadeUp>
             <h2 className="font-display text-4xl md:text-5xl text-ink leading-none">
               How we do
@@ -781,7 +781,7 @@ export default function Page() {
         </section>
 
         {/* ── Minds behind the mission (RIGHT OPTION: tilted cards + loops + peeking mascot) ── */}
-        <section id="dms" className="py-16 scroll-mt-8">
+        <section id="dms" className="py-16 scroll-mt-24">
           <FadeUp>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-ink leading-none">
               Minds behind the mission
@@ -831,8 +831,8 @@ export default function Page() {
 
             {/* Decorative sparkles */}
             <Sparkle className="w-5 h-5 absolute -top-6 right-16" fill="#FFFFFF" />
-            <Sparkle className="w-4 h-4 absolute -top-10 right-6" fill="#1CE3FF" />
-            <Sparkle className="w-4 h-4 absolute -bottom-5 left-2" fill="#1CE3FF" />
+            <Sparkle className="w-4 h-4 absolute -top-10 right-6" fill="#19C4EB" />
+            <Sparkle className="w-4 h-4 absolute -bottom-5 left-2" fill="#19C4EB" />
             <Sparkle className="w-5 h-5 absolute -bottom-6 right-1/4" fill="#FFE055" />
             <Sparkle className="w-5 h-5 hidden md:block absolute -top-8 left-1/3" fill="#FFE055" />
 
@@ -876,13 +876,13 @@ export default function Page() {
         </section>
 
         {/* ── Bottom CTA (matched exactly to reference banner) ── */}
-        <section id="contact" className="cta-banner scroll-mt-8">
+        <section id="contact" className="cta-banner scroll-mt-24">
           <div className="cta-grid">
             {/* Left thinking robot with exact cyan sparkles, cheek dots, and die-cut lightning bolt */}
             <div className="cta-mascot-col">
               <div className="cta-mascot-shadow" aria-hidden="true" />
-              <Sparkle className="cta-spark-head" fill="#20D8E8" />
-              <Sparkle className="cta-spark-elbow" fill="#20D8E8" />
+              <Sparkle className="cta-spark-head" fill="#19C4EB" />
+              <Sparkle className="cta-spark-elbow" fill="#19C4EB" />
               <svg
                 viewBox="0 0 36 38"
                 className="cta-dots"

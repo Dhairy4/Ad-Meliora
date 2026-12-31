@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Footer from '../../components/footer';
-import { validateStartProject } from '../../lib/validation';
+import { LIMITS, validateStartProject } from '../../lib/validation';
 
 export default function StartProjectPage() {
   const [formData, setFormData] = useState({
@@ -14,6 +14,7 @@ export default function StartProjectPage() {
     email: '',
   });
   const [errors, setErrors] = useState({});
+  const [serverError, setServerError] = useState('');
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
 
   const handleChange = (e) => {
@@ -38,6 +39,7 @@ export default function StartProjectPage() {
     }
 
     setErrors({});
+    setServerError('');
     setStatus('loading');
     try {
       const response = await fetch('/api/start-project', {
@@ -47,13 +49,15 @@ export default function StartProjectPage() {
       });
 
       if (!response.ok) {
-        throw new Error('API request failed');
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error || 'API request failed');
       }
 
       setStatus('success');
       setFormData({ name: '', lookingFor: '', phone: '', email: '' });
     } catch (err) {
       console.error('Error submitting project inquiry:', err);
+      setServerError(err?.message && err.message !== 'API request failed' ? err.message : '');
       setStatus('error');
     }
   };
@@ -122,6 +126,7 @@ export default function StartProjectPage() {
                   name="name"
                   type="text"
                   required
+                  maxLength={LIMITS.name}
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your full name"
@@ -145,6 +150,7 @@ export default function StartProjectPage() {
                   name="lookingFor"
                   rows={4}
                   required
+                  maxLength={LIMITS.lookingFor}
                   value={formData.lookingFor}
                   onChange={handleChange}
                   placeholder="e.g. Custom website, AI support assistant, workflow automation..."
@@ -169,6 +175,7 @@ export default function StartProjectPage() {
                     name="phone"
                     type="tel"
                     required
+                    maxLength={LIMITS.phone}
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="+91 98765 43210"
@@ -191,6 +198,7 @@ export default function StartProjectPage() {
                     name="email"
                     type="email"
                     required
+                    maxLength={LIMITS.email}
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@company.com"
@@ -204,7 +212,7 @@ export default function StartProjectPage() {
 
               {status === 'error' && (
                 <p className="text-xs font-bold text-red-600">
-                  Something went wrong while submitting. Please try again.
+                  {serverError || 'Something went wrong while submitting. Please try again.'}
                 </p>
               )}
 

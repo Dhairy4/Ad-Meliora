@@ -4,15 +4,17 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Footer from '../../components/footer';
-import { validateBookCall } from '../../lib/validation';
+import { LIMITS, TIME_SLOTS, validateBookCall } from '../../lib/validation';
 
 export default function BookConsultation() {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     notes: '',
+    preferredTime: '',
   });
   const [errors, setErrors] = useState({});
+  const [serverError, setServerError] = useState('');
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
 
   const handleChange = (e) => {
@@ -37,6 +39,7 @@ export default function BookConsultation() {
     }
 
     setErrors({});
+    setServerError('');
     setStatus('loading');
     try {
       const response = await fetch('/api/book-consultation', {
@@ -46,13 +49,15 @@ export default function BookConsultation() {
       });
 
       if (!response.ok) {
-        throw new Error('API request failed');
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error || 'API request failed');
       }
 
       setStatus('success');
-      setFormData({ name: '', phone: '', notes: '' });
+      setFormData({ name: '', phone: '', notes: '', preferredTime: '' });
     } catch (err) {
       console.error('Error submitting callback request:', err);
+      setServerError(err?.message && err.message !== 'API request failed' ? err.message : '');
       setStatus('error');
     }
   };
@@ -120,6 +125,7 @@ export default function BookConsultation() {
                   name="name"
                   type="text"
                   required
+                  maxLength={LIMITS.name}
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="e.g. Aarav Sharma"
@@ -142,6 +148,7 @@ export default function BookConsultation() {
                   name="phone"
                   type="tel"
                   required
+                  maxLength={LIMITS.phone}
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="+91 98765 43210"
@@ -157,22 +164,67 @@ export default function BookConsultation() {
                   htmlFor="notes"
                   className="font-brut text-xs font-extrabold uppercase tracking-wider text-ink"
                 >
-                  Best time or quick note (optional)
+                  Quick note (optional)
                 </label>
                 <textarea
                   id="notes"
                   name="notes"
                   rows={3}
+                  maxLength={LIMITS.notes}
                   value={formData.notes}
                   onChange={handleChange}
-                  placeholder="e.g. Call after 4 PM IST, looking to automate support..."
+                  placeholder="e.g. Looking to automate support..."
                   className="w-full px-4 py-3 rounded-xl border-[2.5px] border-ink bg-white font-body text-sm font-semibold text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brut-cyan resize-y"
                 />
+                {errors.notes && (
+                  <p className="text-xs font-bold text-red-600">{errors.notes}</p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="font-brut text-xs font-extrabold uppercase tracking-wider text-ink">
+                  Preferred Time (optional)
+                </span>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Preferred time interval">
+                  {TIME_SLOTS.map((slot) => {
+                    const selected = formData.preferredTime === slot;
+                    return (
+                      <button
+                        key={slot}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => {
+                          setFormData((prev) => ({
+                            ...prev,
+                            preferredTime: selected ? '' : slot,
+                          }));
+                          if (errors.preferredTime) {
+                            setErrors((prev) => {
+                              const next = { ...prev };
+                              delete next.preferredTime;
+                              return next;
+                            });
+                          }
+                        }}
+                        className={`px-3.5 py-2 rounded-xl border-2 border-ink font-brut text-xs font-bold transition-all ${
+                          selected
+                            ? 'bg-brut-cyan text-ink shadow-[2px_2px_0_#141414]'
+                            : 'bg-white text-ink hover:bg-canvas/50'
+                        }`}
+                      >
+                        {slot}
+                      </button>
+                    );
+                  })}
+                </div>
+                {errors.preferredTime && (
+                  <p className="text-xs font-bold text-red-600">{errors.preferredTime}</p>
+                )}
               </div>
 
               {status === 'error' && (
                 <p className="text-xs font-bold text-red-600">
-                  Something went wrong while submitting. Please try again.
+                  {serverError || 'Something went wrong while submitting. Please try again.'}
                 </p>
               )}
 

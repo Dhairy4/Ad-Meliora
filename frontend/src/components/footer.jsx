@@ -12,7 +12,7 @@ export default function Footer() {
   return (
     <footer
       id="success"
-      className="relative z-10 font-brut bg-[#111518] text-white border-t-[3px] border-ink"
+      className="relative z-10 font-brut bg-[#111827] text-white border-t-[3px] border-ink"
     >
       <div className="max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 py-10 flex flex-col md:flex-row gap-6 md:items-end md:justify-between">
         <div>
@@ -32,7 +32,7 @@ export default function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-1.5 rounded-full border-2 border-ink bg-white text-[11px] font-bold text-ink no-underline shadow-[2px_2px_0_#1CE3FF] hover:bg-brut-cyan-bright hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_#1CE3FF] transition-all"
+                className="px-3.5 py-1.5 rounded-full border-2 border-ink bg-white text-[11px] font-bold text-ink no-underline shadow-[2px_2px_0_#19C4EB] hover:bg-brut-cyan-bright hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_#19C4EB] transition-all"
               >
                 {s.label}
               </a>
