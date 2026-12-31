@@ -265,12 +265,15 @@
 
 .cta-headline {
   font-family: 'Anton', 'Space Grotesk', sans-serif;
-  color: #00ebff;
+  color: #19c4eb;
   text-transform: uppercase;
   font-size: clamp(46px, 5.8vw, 76px);
-  line-height: 0.94;
-  letter-spacing: 0.005em;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
   margin: 0;
+  -webkit-text-stroke: 2px #141414;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #141414;
 }
 
 .cta-body {
@@ -301,7 +304,7 @@
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background: #076d8c;
+  background: #0e8fad;
   border: 3px solid #141414;
   transform: translate(3px, 11px);
   transition: transform 0.15s ease;
@@ -314,7 +317,7 @@
   justify-content: center;
   gap: 14px;
   border-radius: 9999px;
-  background: #01e6fb;
+  background: #19c4eb;
   border: 4px solid #141414;
   padding: 17px 46px;
   font-family: 'Space Grotesk', sans-serif;
@@ -377,6 +380,10 @@
     padding: 40px 26px 60px;
     transform: rotate(2.5deg);
     box-shadow: 10px 10px 0 #141414;
+  }
+  .cta-headline {
+    -webkit-text-stroke: 1.5px #141414;
+    text-shadow: 3px 3px 0 #141414;
   }
   .cta-starburst {
     top: -54px;

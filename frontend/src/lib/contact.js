@@ -2,10 +2,7 @@
  * Centralized contact & social links for Ad Meliora.
  */
 
-export const CONTACT_EMAIL = 'hello@admeliora.com';
-
-export const WHATSAPP_URL =
-  'https://wa.me/?text=Hi%20Ad%20Meliora%2C%20I%20have%20a%20problem%20to%20solve';
+export const CONTACT_EMAIL = 'contact.admeliora.ai@gmail.com';
 
 export const INSTAGRAM_URL =
   'https://www.instagram.com/admeliora.ai?igsh=MXg3OWxsYWVyeG41eQ==';
@@ -34,12 +31,6 @@ export const CONTACT_CHANNELS = [
     id: 'linkedin',
     label: 'LinkedIn',
     href: LINKEDIN_URL,
-    external: true,
-  },
-  {
-    id: 'whatsapp',
-    label: 'WhatsApp',
-    href: WHATSAPP_URL,
     external: true,
   },
 ];

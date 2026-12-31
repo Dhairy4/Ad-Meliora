@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import React, { useEffect, useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { LIMITS } from '../lib/validation';
 
 export default function Chatbot() {
   const [isPromptVisible, setIsPromptVisible] = useState(false);
@@ -91,6 +92,18 @@ export default function Chatbot() {
       setInput('');
     }
 
+    if (cleanText.length > LIMITS.chatMessage) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: (Date.now() + 1).toString(),
+          role: 'bot',
+          text: `Please keep each message under ${LIMITS.chatMessage} characters.`
+        }
+      ]);
+      return;
+    }
+
     const newUserMessage = {
       id: Date.now().toString(),
       role: 'user',
@@ -111,7 +124,25 @@ export default function Chatbot() {
       });
 
       if (!response.ok) {
-        throw new Error('API request failed');
+        const errData = await response.json().catch(() => ({}));
+        const fallback =
+          "I'm sorry, I'm having trouble connecting to my server. Please try again, or visit our [Contact Us](/book-consultation) page.";
+        const replyText =
+          response.status === 429
+            ? "You're sending messages a bit too fast — please wait a moment and try again."
+            : response.status === 400 && errData.error
+              ? errData.error
+              : fallback;
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: (Date.now() + 1).toString(),
+            role: 'bot',
+            text: replyText
+          }
+        ]);
+        return;
       }
 
       const data = await response.json();
@@ -152,15 +183,31 @@ export default function Chatbot() {
         isBullet = true;
       }
 
-      // Parse bolding (double asterisks)
-      const boldParts = content.split(/(\*\*.*?\*\*)/g);
-      const parsedLine = boldParts.map((part, partIdx) => {
+      // Parse bolding (**text**) and markdown links ([label](/path))
+      const parts = content.split(/(\*\*.*?\*\*|\[[^\]]+\]\([^)]+\))/g);
+      const parsedLine = parts.map((part, partIdx) => {
         if (part.startsWith('**') && part.endsWith('**')) {
           return (
-            <strong key={partIdx} className="font-semibold text-[#70d4ef]">
+            <strong key={partIdx} className="font-semibold text-[#19C4EB]">
               {part.slice(2, -2)}
             </strong>
           );
+        }
+        const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (linkMatch) {
+          const [, label, href] = linkMatch;
+          if (href.startsWith('/')) {
+            return (
+              <Link
+                key={partIdx}
+                href={href}
+                onClick={() => setIsChatOpen(false)}
+                className="underline font-semibold text-[#19C4EB] hover:opacity-80"
+              >
+                {label}
+              </Link>
+            );
+          }
         }
         return part;
       });
@@ -208,7 +255,7 @@ export default function Chatbot() {
             transition={{ duration: shouldAnimate ? 0.25 : 0 }}
             onClick={() => setIsChatOpen(false)}
             aria-hidden="true"
-            className="fixed inset-0 z-[55] bg-[radial-gradient(circle_at_bottom_right,rgba(11,141,166,0.1),rgba(6,10,12,0.4)_55%,rgba(6,10,12,0.5)_100%)] backdrop-blur-xs"
+            className="fixed inset-0 z-[55] bg-[radial-gradient(circle_at_bottom_right,rgba(25,196,235,0.1),rgba(6,10,12,0.4)_55%,rgba(6,10,12,0.5)_100%)] backdrop-blur-xs"
           />
         )}
       </AnimatePresence>
@@ -230,10 +277,10 @@ export default function Chatbot() {
             </div>
 
             {/* Header */}
-            <div className="h-12 sm:h-14 flex items-center justify-between px-4 sm:px-5 bg-[rgba(11,141,166,0.06)] border-b border-white/5 flex-shrink-0">
+            <div className="h-12 sm:h-14 flex items-center justify-between px-4 sm:px-5 bg-[rgba(25,196,235,0.06)] border-b border-white/5 flex-shrink-0">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0b8da6] shadow-[0_0_8px_#0b8da6] animate-pulse" />
-                <span className="font-label uppercase text-[11px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.18em] text-[#70d4ef] font-semibold">
+                <span className="w-2 h-2 rounded-full bg-[#19C4EB] shadow-[0_0_8px_#19C4EB] animate-pulse" />
+                <span className="font-label uppercase text-[11px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.18em] text-[#19C4EB] font-semibold">
                   Ad Meliora AI Assistant
                 </span>
               </div>
@@ -259,14 +306,14 @@ export default function Chatbot() {
                   }`}
                 >
                   <div
-                    className={`p-3 sm:p-3.5 rounded-2xl leading-relaxed text-left text-on-surface ${
+                    className={`p-3 sm:p-3.5 rounded-2xl leading-relaxed text-left text-on-surface break-words [overflow-wrap:anywhere] ${
                       msg.role === 'user'
-                        ? 'bg-[rgba(11,141,166,0.15)] border border-[rgba(11,141,166,0.25)] rounded-tr-none'
+                        ? 'bg-[rgba(25,196,235,0.15)] border border-[rgba(25,196,235,0.25)] rounded-tr-none'
                         : 'bg-[rgba(17,22,25,0.7)] border border-white/5 text-on-surface-variant rounded-tl-none'
                     }`}
                   >
                     {msg.role === 'user' ? (
-                      <p className="text-[14px]">{msg.text}</p>
+                      <p className="text-[14px] whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{msg.text}</p>
                     ) : (
                       renderFormattedText(msg.text)
                     )}
@@ -278,9 +325,9 @@ export default function Chatbot() {
               {isTyping && (
                 <div className="self-start mr-auto flex flex-col max-w-[82%]">
                   <div className="p-3 sm:p-3.5 rounded-2xl rounded-tl-none bg-[rgba(17,22,25,0.7)] border border-white/5 flex items-center justify-center gap-1.5 min-w-[70px]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0b8da6] animate-bounce" style={{ animationDelay: '0ms' }} />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0b8da6] animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0b8da6] animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#19C4EB] animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#19C4EB] animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#19C4EB] animate-bounce" style={{ animationDelay: '300ms' }} />
                   </div>
                 </div>
               )}
@@ -298,7 +345,7 @@ export default function Chatbot() {
                       key={`first-${idx}`}
                       type="button"
                       onClick={() => handleSend(chip.query)}
-                      className="hud-chip cursor-pointer text-[11px] sm:text-[9px] py-2 sm:py-1.5 px-3.5 sm:px-3 rounded-full border border-[rgba(11,141,166,0.3)] bg-[rgba(11,141,166,0.05)] hover:bg-[rgba(11,141,166,0.15)] text-[#70d4ef] transition-colors whitespace-nowrap"
+                      className="hud-chip cursor-pointer text-[11px] sm:text-[9px] py-2 sm:py-1.5 px-3.5 sm:px-3 rounded-full border border-[rgba(25,196,235,0.3)] bg-[rgba(25,196,235,0.05)] hover:bg-[rgba(25,196,235,0.15)] text-[#19C4EB] transition-colors whitespace-nowrap"
                     >
                       {chip.label}
                     </button>
@@ -309,7 +356,7 @@ export default function Chatbot() {
                       key={`second-${idx}`}
                       type="button"
                       onClick={() => handleSend(chip.query)}
-                      className="hud-chip cursor-pointer text-[11px] sm:text-[9px] py-2 sm:py-1.5 px-3.5 sm:px-3 rounded-full border border-[rgba(11,141,166,0.3)] bg-[rgba(11,141,166,0.05)] hover:bg-[rgba(11,141,166,0.15)] text-[#70d4ef] transition-colors whitespace-nowrap"
+                      className="hud-chip cursor-pointer text-[11px] sm:text-[9px] py-2 sm:py-1.5 px-3.5 sm:px-3 rounded-full border border-[rgba(25,196,235,0.3)] bg-[rgba(25,196,235,0.05)] hover:bg-[rgba(25,196,235,0.15)] text-[#19C4EB] transition-colors whitespace-nowrap"
                     >
                       {chip.label}
                     </button>
@@ -324,20 +371,21 @@ export default function Chatbot() {
                 e.preventDefault();
                 handleSend();
               }}
-              className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4 bg-[rgba(11,141,166,0.02)] border-t border-white/5 flex gap-2 items-center flex-shrink-0"
+              className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4 bg-[rgba(25,196,235,0.02)] border-t border-white/5 flex gap-2 items-center flex-shrink-0"
             >
               <input
                 type="text"
+                maxLength={LIMITS.chatMessage}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask me a question..."
                 disabled={isTyping}
-                className="flex-1 bg-[rgba(10,14,16,0.6)] border border-[rgba(62,72,76,0.35)] rounded-xl px-4 py-2.5 text-base sm:text-[14px] text-on-surface outline-none transition-all focus:border-[rgba(11,141,166,0.55)] placeholder:text-on-surface-variant/30 disabled:opacity-50"
+                className="flex-1 bg-[rgba(10,14,16,0.6)] border border-[rgba(62,72,76,0.35)] rounded-xl px-4 py-2.5 text-base sm:text-[14px] text-on-surface outline-none transition-all focus:border-[rgba(25,196,235,0.55)] placeholder:text-on-surface-variant/30 disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isTyping}
-                className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0b8da6] to-[#0e9dbf] flex items-center justify-center text-white font-bold transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#19C4EB] to-[#0e8fad] flex items-center justify-center text-white font-bold transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
                 aria-label="Send message"
               >
                 <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>
@@ -372,12 +420,12 @@ export default function Chatbot() {
             animate={motionAnimate}
             exit={motionExit}
             transition={{ duration: shouldAnimate ? 0.25 : 0, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-2xl border border-white/10 bg-[rgba(11,16,18,0.96)] p-4 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl  max-w-[280px] self-end"
+            className="rounded-xl border border-white/10 bg-[rgba(11,16,18,0.96)] px-3 py-2 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl max-w-[210px] self-end"
           >
             <div className="flex items-start">
               <div className="min-w-0 flex-1">
-                <div className="flex items-start gap-3 justify-between">
-                  <h3 className="font-display text-md sm:text-md text-on-surface">
+                <div className="flex items-start gap-2 justify-between">
+                  <h3 className="font-display text-sm whitespace-nowrap text-on-surface">
                     How may I help you?
                   </h3>
                   <button
@@ -386,7 +434,7 @@ export default function Chatbot() {
                     aria-label="Dismiss chat prompt"
                     className="text-on-surface-variant transition-colors hover:text-on-surface"
                   >
-                    <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>
+                    <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>
                       close
                     </span>
                   </button>
@@ -410,7 +458,7 @@ export default function Chatbot() {
           alt="Robot mascot head"
           width={96}
           height={96}
-          className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_0_12px_rgba(11,141,166,0.65)] transition-transform duration-200 hover:scale-110"
+          className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_0_12px_rgba(25,196,235,0.65)] transition-transform duration-200 hover:scale-110"
           priority
         />
       </button>

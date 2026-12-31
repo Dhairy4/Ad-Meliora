@@ -3,8 +3,6 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-export { WHATSAPP_URL } from '../lib/contact';
-
 const NAV_LINKS = [
   { label: 'What We Do', href: '/#what-we-do', id: 'what-we-do' },
   { label: 'Work', href: '/#work', id: 'work' },
@@ -16,6 +14,7 @@ export default function Header() {
   const pathname = usePathname();
   const [active, setActive] = useState('what-we-do');
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const handleStartProject = (e) => {
     setOpen(false);
@@ -27,6 +26,7 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => {
+      setScrolled(window.scrollY > 20);
       let current = '';
       NAV_LINKS.forEach((l) => {
         const el = document.getElementById(l.id);
@@ -40,13 +40,25 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 font-brut pointer-events-none">
-      <div className="max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 pt-5 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
+    <header
+      className={`fixed top-0 inset-x-0 z-50 font-brut transition-all duration-200 ${
+        scrolled
+          ? 'bg-[#111827] border-b-[3px] border-ink shadow-[0_4px_0_rgba(25,196,235,0.45)] pointer-events-auto'
+          : 'bg-transparent pointer-events-none'
+      }`}
+    >
+      <div
+        className={`max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 transition-all duration-200 ${
+          scrolled ? 'py-3' : 'pt-5 pb-3'
+        }`}
+      >
         {/* Left brand name */}
         <Link
           href="/"
           aria-label="Ad Meliora Home"
-          className="pointer-events-auto font-display text-xl md:text-2xl text-ink no-underline tracking-tight justify-self-start whitespace-nowrap transition-opacity hover:opacity-80"
+          className={`pointer-events-auto font-display text-xl md:text-2xl no-underline tracking-tight justify-self-start whitespace-nowrap transition-colors duration-200 hover:opacity-80 ${
+            scrolled ? 'text-white' : 'text-ink'
+          }`}
         >
           Ad Meliora
         </Link>
